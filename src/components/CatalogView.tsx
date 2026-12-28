@@ -244,7 +244,7 @@ function CustomExerciseModal({ onClose, onCreate }: CustomExerciseModalProps) {
       <form
         onSubmit={handleSubmit}
         onClick={(e) => e.stopPropagation()}
-        className="glass-strong animate-float-in flex max-h-[90dvh] w-full max-w-lg flex-col rounded-t-[28px] p-5 sm:rounded-[28px]"
+        className="glass-strong safe-modal-sheet animate-float-in flex w-full max-w-lg flex-col rounded-t-[28px] p-5 sm:rounded-[28px]"
       >
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-lg font-bold">Tambah Latihan Custom</h2>

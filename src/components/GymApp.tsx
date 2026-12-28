@@ -41,6 +41,9 @@ export function GymApp() {
       {/* Ambient gradient orbs behind all liquid glass elements */}
       <div className="ambient-bg" aria-hidden="true" />
 
+      {/* Subtle status-bar blur scrim so scrolled content never clashes with iPhone notch */}
+      <div className="safe-status-scrim" aria-hidden="true" />
+
       {/* Draggable Liquid Glass Navbar (TOP on desktop, BOTTOM on mobile) */}
       <LiquidNavbar
         activeTab={activeTab}
@@ -48,12 +51,10 @@ export function GymApp() {
         hasActiveWorkout={Boolean(data.activeDraft)}
       />
 
-      {/* Main Content Container */}
+      {/* Main Content Container (respects iPhone safe-area-inset-top/bottom/left/right on all tabs) */}
       <main
-        className={`mx-auto w-full max-w-5xl px-4 transition-all sm:px-6 pt-6 md:pt-24 ${
-          restTimer.active
-            ? 'pb-[calc(11.5rem+env(safe-area-inset-bottom))] md:pb-20'
-            : 'pb-[calc(6.5rem+env(safe-area-inset-bottom))] md:pb-16'
+        className={`mx-auto w-full max-w-5xl transition-all ${
+          restTimer.active ? 'safe-main-padding-timer' : 'safe-main-padding'
         }`}
       >
         {activeTab === 'home' && <HomeView />}

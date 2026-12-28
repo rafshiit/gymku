@@ -59,7 +59,7 @@ export function ExercisePickerModal({
       onClick={onClose}
     >
       <div
-        className="glass-strong animate-float-in flex max-h-[88dvh] w-full max-w-lg flex-col rounded-t-[28px] p-4 sm:rounded-[28px] sm:p-5"
+        className="glass-strong safe-modal-sheet animate-float-in flex w-full max-w-lg flex-col rounded-t-[28px] p-4 sm:rounded-[28px] sm:p-5"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-3 flex items-center justify-between">

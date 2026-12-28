@@ -208,13 +208,9 @@ export function LiquidNavbar({
       <nav
         aria-label="Navigasi utama"
         className={cn(
-          'fixed left-1/2 z-40 -translate-x-1/2 transition-all duration-300',
-          'bottom-3 md:bottom-auto md:top-4',
+          'safe-nav-pos fixed left-1/2 z-40 -translate-x-1/2 transition-all duration-300',
           'w-[calc(100%-1.5rem)] max-w-[420px] md:max-w-[520px]'
         )}
-        style={{
-          paddingBottom: 'env(safe-area-inset-bottom)',
-        }}
       >
         <div
           className="liquid-nav-shell relative rounded-full p-1.5 select-none"

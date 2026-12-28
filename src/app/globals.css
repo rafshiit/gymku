@@ -187,6 +187,79 @@ input[type='number'] {
   -moz-appearance: textfield;
 }
 
+/* Safe area helpers for iPhone notch / Dynamic Island & home indicator (PWA standalone) */
+.safe-main-padding {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 1.25rem);
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 6.5rem);
+  padding-left: max(1rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1rem, env(safe-area-inset-right, 0px));
+}
+
+.safe-main-padding-timer {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 1.25rem);
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 11.5rem);
+  padding-left: max(1rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1rem, env(safe-area-inset-right, 0px));
+}
+
+@media (min-width: 640px) {
+  .safe-main-padding,
+  .safe-main-padding-timer {
+    padding-left: max(1.5rem, env(safe-area-inset-left, 0px));
+    padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
+  }
+}
+
+@media (min-width: 768px) {
+  .safe-main-padding {
+    padding-top: 6rem;
+    padding-bottom: 4rem;
+  }
+  .safe-main-padding-timer {
+    padding-top: 6rem;
+    padding-bottom: 5rem;
+  }
+}
+
+.safe-status-scrim {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 35;
+  pointer-events: none;
+  background: linear-gradient(180deg, var(--bg-base) 0%, transparent 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.safe-nav-pos {
+  bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 768px) {
+  .safe-nav-pos {
+    bottom: auto;
+    top: max(1rem, calc(env(safe-area-inset-top, 0px) + 0.5rem));
+  }
+}
+
+.safe-toast-pos {
+  top: calc(0.75rem + env(safe-area-inset-top, 0px));
+}
+
+@media (min-width: 768px) {
+  .safe-toast-pos {
+    top: 5.5rem;
+  }
+}
+
+.safe-modal-sheet {
+  max-height: calc(100dvh - env(safe-area-inset-top, 0px) - 1.25rem);
+  padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+}
+
 /* Safe area bottom padding for mobile PWA */
 .safe-bottom-nav {
   padding-bottom: max(0.75rem, env(safe-area-inset-bottom));

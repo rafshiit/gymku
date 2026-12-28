@@ -41,7 +41,7 @@ export function ExerciseDetailModal({ exercise, onClose }: ExerciseDetailModalPr
       onClick={onClose}
     >
       <div
-        className="glass-strong animate-float-in relative max-h-[90dvh] w-full max-w-xl overflow-y-auto rounded-t-[28px] p-5 sm:rounded-[28px] sm:p-6"
+        className="glass-strong safe-modal-sheet animate-float-in relative w-full max-w-xl overflow-y-auto rounded-t-[28px] p-5 sm:rounded-[28px] sm:p-6"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}

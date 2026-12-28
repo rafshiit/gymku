@@ -10,7 +10,7 @@ export function ToastStack() {
   if (toasts.length === 0) return null;
 
   return (
-    <div className="pointer-events-none fixed left-1/2 top-4 z-50 flex w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 flex-col gap-2 md:top-22">
+    <div className="safe-toast-pos pointer-events-none fixed left-1/2 z-50 flex w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 flex-col gap-2">
       {toasts.map((t) => {
         const icon =
           t.tone === 'pr' ? (
