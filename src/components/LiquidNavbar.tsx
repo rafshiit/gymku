@@ -1,28 +1,21 @@
 'use client';
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import {
-  BarChart3,
-  BookOpen,
-  Dumbbell,
-  Home,
-  Settings,
-} from 'lucide-react';
+import { Barbell, BookOpen, ChartBar, House, type Icon } from '@phosphor-icons/react';
 import { NavTab } from '@/lib/types';
 import { cn, triggerHaptic } from '@/lib/utils';
 
 interface NavItem {
   id: NavTab;
   label: string;
-  icon: React.ComponentType<{ className?: string }>;
+  icon: Icon;
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { id: 'home', label: 'Beranda', icon: Home },
-  { id: 'workout', label: 'Latihan', icon: Dumbbell },
+  { id: 'home', label: 'Beranda', icon: House },
+  { id: 'workout', label: 'Latihan', icon: Barbell },
   { id: 'catalog', label: 'Katalog', icon: BookOpen },
-  { id: 'progress', label: 'Progres', icon: BarChart3 },
-  { id: 'settings', label: 'Atur', icon: Settings },
+  { id: 'progress', label: 'Progres', icon: ChartBar },
 ];
 
 interface LiquidNavbarProps {
@@ -43,6 +36,7 @@ export function LiquidNavbar({
   const lastTimeRef = useRef(0);
   const didMoveRef = useRef(false);
 
+  // Pengaturan dibuka dari Beranda, jadi tab Beranda tetap aktif di sana
   const activeIndex = Math.max(0, NAV_ITEMS.findIndex((i) => i.id === activeTab));
 
   const [isDragging, setIsDragging] = useState(false);
@@ -209,19 +203,16 @@ export function LiquidNavbar({
         aria-label="Navigasi utama"
         className={cn(
           'safe-nav-pos fixed left-1/2 z-40 -translate-x-1/2 transition-all duration-300',
-          'w-[calc(100%-1.5rem)] max-w-[420px] md:max-w-[520px]'
+          'w-[calc(100%-2rem)] max-w-[420px]'
         )}
       >
         <div
-          className="liquid-nav-shell relative rounded-full p-1.5 select-none"
+          className="liquid-nav-shell relative rounded-full p-[5px] select-none"
           onKeyDown={handleKeyDown}
           tabIndex={0}
           role="tablist"
           aria-orientation="horizontal"
         >
-          {/* Subtle top specular glass glint along outer shell */}
-          <div className="pointer-events-none absolute inset-x-6 top-0 h-[1.5px] rounded-full bg-gradient-to-r from-transparent via-white/80 to-transparent opacity-70 dark:via-white/40" />
-
           {/* Draggable Track */}
           <div
             ref={trackRef}
@@ -230,7 +221,7 @@ export function LiquidNavbar({
             onPointerUp={finishDrag}
             onPointerCancel={finishDrag}
             className={cn(
-              'relative grid grid-cols-5 items-center touch-none',
+              'relative grid grid-cols-4 items-center touch-none',
               isDragging ? 'cursor-grabbing' : 'cursor-grab'
             )}
           >
@@ -256,7 +247,7 @@ export function LiquidNavbar({
 
             {/* Tabs */}
             {NAV_ITEMS.map((item, idx) => {
-              const Icon = item.icon;
+              const TabIcon = item.icon;
               const isSelected = idx === displayActiveIndex;
               const isWorkoutBadge = item.id === 'workout' && hasActiveWorkout;
 
@@ -273,21 +264,15 @@ export function LiquidNavbar({
                     }
                   }}
                   className={cn(
-                    'relative z-10 flex flex-col items-center justify-center gap-0.5 rounded-full py-2 px-1 transition-all duration-200',
-                    'md:flex-row md:gap-2 md:py-2.5 md:px-3',
+                    'relative z-10 flex h-[52px] flex-col items-center justify-center gap-0.5 rounded-full px-1 text-caption transition-colors duration-200',
                     'pointer-events-none', // Let the track handle unified tap + drag smoothly
                     isSelected
-                      ? 'text-[var(--accent)] font-semibold scale-[1.04]'
+                      ? 'text-[var(--accent)] font-semibold'
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   )}
                 >
                   <span className="relative">
-                    <Icon
-                      className={cn(
-                        'h-[19px] w-[19px] transition-transform duration-200 md:h-[18px] md:w-[18px]',
-                        isSelected && 'drop-shadow-[0_0_8px_rgba(56,189,248,0.45)]'
-                      )}
-                    />
+                    <TabIcon size={20} weight={isSelected ? 'fill' : 'regular'} />
                     {isWorkoutBadge && (
                       <span className="absolute -right-1 -top-1 flex h-2.5 w-2.5">
                         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
@@ -295,16 +280,13 @@ export function LiquidNavbar({
                       </span>
                     )}
                   </span>
-                  <span className="text-[10.5px] leading-tight tracking-tight md:text-[13px]">
-                    {item.label}
-                  </span>
+                  <span>{item.label}</span>
                 </button>
               );
             })}
           </div>
         </div>
 
-        {/* Tiny drag hint only on desktop subtle tooltip? Keeping clean without clutter */}
       </nav>
     </>
   );

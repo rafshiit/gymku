@@ -1,4 +1,4 @@
-import { Equipment, MuscleGroup, SetType, WeightUnit, WorkoutSession } from './types';
+import { Equipment, MuscleGroup, Routine, SetType, WeightUnit, WorkoutSession } from './types';
 
 export const KG_TO_LBS = 2.2046226218;
 
@@ -27,14 +27,14 @@ export function displayToKg(value: number, unit: WeightUnit): number {
 
 export function formatWeight(weightKg: number, unit: WeightUnit, withUnit = true): string {
   const val = kgToDisplay(weightKg, unit);
-  const formatted = Number.isInteger(val) ? val.toString() : val.toFixed(1).replace(/\.0$/, '');
+  const formatted = val.toLocaleString('id-ID', { maximumFractionDigits: 1 });
   return withUnit ? `${formatted} ${unit}` : formatted;
 }
 
 export function formatVolume(volumeKg: number, unit: WeightUnit): string {
   const val = unit === 'lbs' ? volumeKg * KG_TO_LBS : volumeKg;
   if (val >= 1000) {
-    return `${(val / 1000).toFixed(1)}t`;
+    return `${(val / 1000).toLocaleString('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} t`;
   }
   return `${Math.round(val).toLocaleString('id-ID')} ${unit}`;
 }
@@ -84,6 +84,44 @@ export function formatDateFull(iso: string): string {
     month: 'short',
     year: 'numeric',
   });
+}
+
+/* "Push Day (Dada, Bahu, Triceps)" jadi "Push Day" */
+export function shortName(name: string): string {
+  return name.split('(')[0].trim() || name;
+}
+
+export function daysSince(iso: string): number {
+  const then = new Date(iso);
+  const now = new Date();
+  then.setHours(0, 0, 0, 0);
+  now.setHours(0, 0, 0, 0);
+  return Math.max(0, Math.round((now.getTime() - then.getTime()) / 86_400_000));
+}
+
+export function formatDaysAgo(days: number): string {
+  return days === 0 ? 'hari ini' : days === 1 ? 'kemarin' : `${days} hari lalu`;
+}
+
+export function byNewest(workouts: WorkoutSession[]): WorkoutSession[] {
+  return [...workouts].sort(
+    (a, b) => new Date(b.finishedAt).getTime() - new Date(a.finishedAt).getTime()
+  );
+}
+
+/* Jadwal beserta jarak hari sejak terakhir dikerjakan. Yang paling lama di urutan pertama,
+   yang belum pernah dikerjakan di urutan terakhir. */
+export function rankRoutines(
+  routines: Routine[],
+  workouts: WorkoutSession[]
+): { routine: Routine; days: number | null }[] {
+  const sorted = byNewest(workouts);
+  return routines
+    .map((routine) => {
+      const last = sorted.find((w) => w.routineId === routine.id);
+      return { routine, days: last ? daysSince(last.finishedAt) : null };
+    })
+    .sort((a, b) => (b.days ?? -1) - (a.days ?? -1));
 }
 
 export function getTodayISO(): string {

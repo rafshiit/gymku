@@ -9,11 +9,10 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "lucide-react": "^1.96.0",
+    "@phosphor-icons/react": "^2.1.10",
     "next": "16.5.3",
     "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "recharts": "^3.11.3"
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",

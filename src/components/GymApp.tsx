@@ -24,23 +24,22 @@ export function GymApp() {
     restTimer,
   } = useGym();
 
+  const loggingSets = activeTab === 'workout' && Boolean(data.activeDraft);
+
   if (!hydrated) {
     return (
-      <div className="relative flex min-h-dvh items-center justify-center">
-        <div className="ambient-bg" aria-hidden="true" />
-        <div className="glass-card flex flex-col items-center gap-3 rounded-[28px] px-8 py-6">
-          <div className="h-9 w-9 animate-spin rounded-full border-3 border-[var(--accent)] border-t-transparent" />
-          <span className="text-sm font-semibold text-[var(--text-secondary)]">Memuat GymKu...</span>
+      <div className="relative isolate flex min-h-dvh items-center justify-center">
+        <div className="k-sky sky-langit" aria-hidden="true" />
+        <div className="flex flex-col items-center gap-3">
+          <div className="h-9 w-9 animate-spin rounded-full border-3 border-[var(--btn)] border-t-transparent" />
+          <span className="text-sub font-semibold">Memuat GymKu...</span>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="relative min-h-dvh">
-      {/* Ambient gradient orbs behind all liquid glass elements */}
-      <div className="ambient-bg" aria-hidden="true" />
-
+    <div className="relative isolate min-h-dvh">
       {/* Subtle status-bar blur scrim so scrolled content never clashes with iPhone notch */}
       <div className="safe-status-scrim" aria-hidden="true" />
 
@@ -53,8 +52,8 @@ export function GymApp() {
 
       {/* Main Content Container (respects iPhone safe-area-inset-top/bottom/left/right on all tabs) */}
       <main
-        className={`mx-auto w-full max-w-5xl transition-all ${
-          restTimer.active ? 'safe-main-padding-timer' : 'safe-main-padding'
+        className={`mx-auto w-full max-w-5xl ${
+          restTimer.active && !loggingSets ? 'safe-main-padding-timer' : 'safe-main-padding'
         }`}
       >
         {activeTab === 'home' && <HomeView />}
@@ -64,8 +63,8 @@ export function GymApp() {
         {activeTab === 'settings' && <SettingsView />}
       </main>
 
-      {/* Floating Rest Timer */}
-      <RestTimerFloating />
+      {/* Saat mencatat set, timer tampil di dalam layar Latihan */}
+      {!loggingSets && <RestTimerFloating />}
 
       {/* Modals & Toasts */}
       <ExerciseDetailModal

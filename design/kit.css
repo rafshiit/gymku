@@ -1,0 +1,93 @@
+/* Kit GymKu mobile. Aturan pemakaian ada di DESIGN.md. */
+:root{
+  /* 6 token teks: satu-satunya tempat ukuran huruf ditulis */
+  --display:40px/44px;--headline:26px/30px;--title:18px/24px;--body:16px/22px;--sub:14px/20px;--caption:12px/16px;
+  /* 3 ketebalan */
+  --reg:400;--semi:600;--bold:700;
+  /* judul = display, headline, title. teks = body, sub, caption */
+  --judul:"Bricolage Grotesque",system-ui,sans-serif;--teks:"Instrument Sans",system-ui,sans-serif;
+  --ink:#0f172a;--ink2:#475569;--ink-hero:#1e293b;--line:rgba(15,23,42,.09);--fill:rgba(15,23,42,.05);
+  --accent:#2563eb;--accent-ink:#1d4ed8;--accent-soft:rgba(37,99,235,.12);--good:#047857
+}
+*{box-sizing:border-box;margin:0}
+button{color:inherit;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:active{opacity:.7}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.t-display{font:var(--bold) var(--display) var(--judul);letter-spacing:-.02em}
+.t-headline{font:var(--semi) var(--headline) var(--judul);letter-spacing:-.015em}
+.t-title{font:var(--semi) var(--title) var(--judul)}
+.t-body{font:var(--reg) var(--body) var(--teks)}
+.t-sub{font:var(--reg) var(--sub) var(--teks)}
+.t-caption{font:var(--reg) var(--caption) var(--teks)}
+.w-reg{font-weight:var(--reg)}.w-semi{font-weight:var(--semi)}
+.num{font-variant-numeric:tabular-nums}
+.ico{width:20px;height:20px;flex:none;fill:currentColor;display:block}
+
+/* Layar: rangka, bukan komponen */
+.screen{position:relative;width:393px;height:852px;overflow:hidden;border-radius:44px;background:#fff;color:var(--ink);isolation:isolate;-webkit-font-smoothing:antialiased}
+.sky{position:absolute;z-index:-1;inset:0 0 auto;height:55%;background:radial-gradient(75% 60% at 100% 0,#fff 0,rgba(255,255,255,.55) 35%,transparent 100%),radial-gradient(90% 70% at 0 25%,var(--g1),transparent),radial-gradient(90% 80% at 85% 65%,var(--g2),transparent),var(--g3);-webkit-mask-image:var(--fade);mask-image:var(--fade);--fade:linear-gradient(#000 25%,rgba(0,0,0,.96) 38%,rgba(0,0,0,.85) 50%,rgba(0,0,0,.66) 62%,rgba(0,0,0,.42) 74%,rgba(0,0,0,.2) 85%,rgba(0,0,0,.06) 94%,transparent)}
+.sky::after{content:"";position:absolute;inset:0;opacity:.4;mix-blend-mode:soft-light;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+.sky-langit{--g1:#4fc3f7;--g2:#7fa8ff;--g3:#69b4fb}
+.sky-ungu{--g1:#5b9dff;--g2:#9aa5ff;--g3:#78a4ff}
+.sky-toska{--g1:#45c4e8;--g2:#6fb1ff;--g3:#5fc0ee}
+.status{height:54px;padding:16px 30px 0;display:flex;justify-content:space-between}
+.status svg{height:13px;margin-top:4px;fill:currentColor}
+.content{height:630px;padding:0 16px;display:flex;flex-direction:column;gap:12px}
+.homebar{position:absolute;bottom:8px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:var(--ink)}
+
+/* 1 Header */
+.k-header{display:flex;justify-content:space-between;gap:12px}
+.k-header .t-sub{color:var(--ink-hero);margin-top:2px}
+.k-header button{width:44px;height:44px;flex:none;border-radius:50%;background:rgba(255,255,255,.6);display:grid;place-items:center}
+/* 2 Hero angka */
+.k-hero{margin:auto 0}
+.k-hero .t-display{white-space:nowrap}
+.k-hero .t-sub{color:var(--ink-hero);margin-top:4px}
+.k-hero .t-sub b{font-weight:var(--semi);color:var(--ink)}
+.k-hero svg{display:block;width:100%;height:168px;margin-top:12px;touch-action:pan-y}
+.k-hero svg text{fill:var(--ink-hero)}
+/* 3 Baris aksi */
+.k-actions{display:flex;gap:12px}
+.k-actions.utama{position:absolute;left:16px;right:16px;bottom:102px}
+.k-btn{flex:1;height:54px;border-radius:18px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;gap:8px}
+.k-stepper{flex:1;height:48px;padding:2px;border-radius:24px;background:rgba(255,255,255,.5);display:flex;align-items:center;justify-content:space-between}
+.k-stepper button{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.75);display:grid;place-items:center}
+/* 4 Insight card */
+.k-insight{padding:12px 16px;border-radius:20px;background:var(--accent-soft)}
+.k-insight .t-sub{color:var(--ink-hero);margin-top:2px}
+/* 5 Chip filter */
+.k-chips{display:flex;gap:8px}
+.k-chips button{height:44px;padding:0 16px;border-radius:22px;background:var(--fill)}
+.k-chips [aria-pressed=true]{background:var(--ink);color:#fff;font-weight:var(--semi)}
+/* 6 Baris list, dengan judul section opsional */
+.k-list-title{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:4px}
+.k-list-title .t-sub,.k-row .t-sub{color:var(--ink2)}
+.k-row{min-height:40px;padding:8px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.k-row+.k-row{border-top:1px solid var(--line)}
+.k-row .kiri{display:flex;align-items:baseline;gap:8px;min-width:0}
+.k-row .kiri.tumpuk{display:block}
+.k-row .kanan{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.k-row .tag{color:var(--good);font-weight:var(--semi)}
+.k-row.aktif .t-body,.k-row.aktif .t-sub{color:var(--accent-ink)}
+.k-row.nanti .kanan .t-body{color:var(--ink2);font-weight:var(--reg)}
+/* 7 Tab bar */
+.k-tabbar{position:absolute;left:16px;right:16px;bottom:28px;height:62px;padding:5px;border-radius:31px;background:rgba(255,255,255,.92);box-shadow:0 8px 24px rgba(15,23,42,.1);display:grid;grid-template-columns:repeat(4,1fr)}
+.k-tabbar button{border-radius:26px;color:var(--ink2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.k-tabbar [aria-current]{background:var(--accent-soft);color:var(--accent-ink);font-weight:var(--semi)}
+/* 8 Kartu melayang */
+.k-float{padding:12px 16px;border-radius:20px;background:rgba(255,255,255,.72);box-shadow:0 10px 28px rgba(30,64,140,.16);margin-bottom:8px}
+.k-float .minggu{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:0 -8px;text-align:center;color:var(--ink2)}
+.k-float .minggu span{display:block;padding:4px 0;margin-top:4px;border-radius:9px}
+.k-float .minggu .isi{background:var(--fill);color:var(--ink);font-weight:var(--semi)}
+.k-float .minggu .kini{background:var(--accent);color:#fff;font-weight:var(--semi)}
+.k-float .hitung{display:flex;align-items:center;gap:12px}
+.k-float .hitung i{flex:1;height:6px;border-radius:3px;background:var(--accent-soft);overflow:hidden}
+.k-float .hitung i::after{content:"";display:block;height:100%;width:var(--p);border-radius:3px;background:var(--accent)}
+
+/* Papan presentasi di luar layar */
+.board{min-height:100vh;padding:32px 16px;background:#dce3ed;color:var(--ink);display:flex;flex-wrap:wrap;gap:40px;justify-content:center}
+.board figure{width:393px}
+.board figcaption{margin-bottom:12px}
+.board figcaption .t-sub{color:var(--ink2)}
+@media(max-width:430px){.board{padding:16px 0}.board figure,.screen{width:100%}.screen{border-radius:0}.board figcaption{padding:0 16px}}

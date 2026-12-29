@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GymKu: kit komponen mobile</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Instrument+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="kit.css">
+<style>
+body{background:#fff;color:var(--ink)}
+main{max-width:842px;margin:auto;padding:32px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,361px),1fr));gap:40px}
+main>section>h2{margin-bottom:12px}
+.latar{margin:0 -16px;padding:16px;border-radius:20px;background:#8fc6fb}
+.k-actions.utama,.k-tabbar{position:static}
+.token p{margin-bottom:8px}
+</style>
+</head>
+<body><main id="m"></main>
+<script src="kit.js"></script>
+<script>
+const K=Kit,s=(j,h,latar)=>`<section><h2 class="t-title">${j}</h2><div class="${latar?'latar':''}">${h}</div></section>`;
+m.innerHTML=[
+ s('Token teks','<div class="token">'+[['display','40/44'],['headline','26/30'],['title','18/24'],['body','16/22'],['sub','14/20'],['caption','12/16']].map(([n,u])=>`<p class="t-${n}">${n} ${u}</p>`).join('')+'</div>'),
+ s('Ikon: garis dan solid','<div style="display:grid;grid-template-columns:repeat(9,20px);gap:16px">'+['home','barbel','buku','grafik','atur','x','minus','plus','check'].map(n=>K.icon(n)).join('')+['home','barbel','buku','grafik'].map(n=>K.icon(n,true)).join('')+'</div>'),
+ s('1. Header',K.header({judul:'Leg Day',sub:'Rabu, 30 Desember',aksi:{label:'Pengaturan',ikon:'atur'}}),1),
+ s('2. Hero angka',K.hero({angka:'98,7 '+K.unit('kg'),kalimat:'<b>Naik 10,0 kg</b> sejak 30 November.',chart:'Contoh chart'}),1),
+ s('3. Baris aksi',K.stepper([{id:'a',label:'Beban',langkah:2.5},{id:'b',label:'Reps',langkah:1}])+'<br>'+K.tombol({label:'Selesai set 3',ikon:'check'}),1),
+ s('4. Insight card',K.insight({judul:'Naiknya makin cepat',isi:'Dua sesi terakhir naik 3,1 kg per sesi.'})),
+ s('5. Chip filter',K.chips([{id:'rm',label:'Estimasi 1RM'},{id:'kg',label:'Beban maks'}],'rm')),
+ s('6. Baris list',K.list({judul:'Judul section',sub:'Info sekunder',baris:[{label:'Biasa',sub:'4 × 6–8',nilai:'80 kg'},{label:'Dengan tag',sub:'30 Des',tag:'PR',nilai:'80 × 7'},{label:'Aktif',sub:'24 Des',nilai:'Berikutnya',status:'aktif'},{label:'Nanti',nilai:'Belum',status:'nanti'},{label:'Dua baris',bawah:'Setelah squat',nilai:'60 kg'}]})),
+ s('7. Tab bar',K.tabbar('Beranda')),
+ s('8. Kartu melayang',K.melayang({miring:-2,isi:K.minggu([['Kam','Legs'],['Jum'],['Sab'],['Min','Push'],['Sen'],['Sel','Pull'],['Rab','Legs']])})+'<br>'+K.melayang({miring:1.5,isi:K.hitung({label:'Istirahat',persen:48,sisa:'1:12'})}),1)
+].join('');
+K.chart(document.querySelector('[data-chart]'),{titik:[{d:'30 Nov',v:88.7},{d:'17 Des',v:92.5},{d:'30 Des',v:98.7}],max:100,langkah:25,format:n=>n.toFixed(1).replace('.',',')});
+</script>
+</body>
+</html>

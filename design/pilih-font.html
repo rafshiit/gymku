@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GymKu: pilih pasangan font</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Instrument+Sans:wght@400;600;700&family=Red+Hat+Display:wght@400;600;700&family=Red+Hat+Text:wght@400;600;700&family=Barlow+Semi+Condensed:wght@400;600;700&family=Barlow:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="kit.css">
+<style>
+.font-a{--judul:"Bricolage Grotesque",sans-serif;--teks:"Instrument Sans",sans-serif}
+.font-b{--judul:"Red Hat Display",sans-serif;--teks:"Red Hat Text",sans-serif}
+.font-c{--judul:"Barlow Semi Condensed",sans-serif;--teks:"Barlow",sans-serif}
+.board figure{display:grid;gap:40px;align-content:start}
+.board figcaption{margin:0}
+</style>
+</head>
+<body>
+<main class="board">
+<figure class="font-a"><figcaption><p class="t-headline">A. Hangat</p><p class="t-sub">Bricolage Grotesque + Instrument Sans</p></figcaption></figure>
+<figure class="font-b"><figcaption><p class="t-headline">B. Bersih</p><p class="t-sub">Red Hat Display + Red Hat Text</p></figcaption></figure>
+<figure class="font-c"><figcaption><p class="t-headline">C. Atletis</p><p class="t-sub">Barlow Semi Condensed + Barlow</p></figcaption></figure>
+</main>
+<script src="kit.js"></script>
+<script src="layar.js"></script>
+<script>
+document.querySelectorAll('figure').forEach(f=>['progres','latihan','beranda'].forEach(n=>{const d=document.createElement('div');f.append(d);Layar[n](d)}));
+</script>
+</body>
+</html>

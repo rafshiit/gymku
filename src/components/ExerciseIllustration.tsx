@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { MovementPattern, MuscleGroup } from '@/lib/types';
 import { MUSCLE_COLORS } from '@/lib/utils';
-import { Pause, Play } from 'lucide-react';
+import { Pause, Play } from '@phosphor-icons/react';
 
 interface PosePoint {
   x: number;
@@ -822,49 +822,48 @@ export function ExerciseIllustration({
             </g>
           )}
         </svg>
-
-        {!compact && (
-          <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
-            <span className="rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-md">
-              {phase === 0 ? `1. ${spec.labelStart}` : `2. ${spec.labelPeak}`}
-            </span>
-            <div className="flex items-center gap-1 rounded-full bg-black/45 p-1 backdrop-blur-md">
-              <button
-                type="button"
-                onClick={() => {
-                  setPlaying(false);
-                  setPhase(0);
-                }}
-                className={`rounded-full px-2 py-0.5 text-[10px] font-semibold transition ${
-                  !playing && phase === 0 ? 'bg-white text-slate-900' : 'text-white/80 hover:text-white'
-                }`}
-              >
-                Awal
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setPlaying(false);
-                  setPhase(1);
-                }}
-                className={`rounded-full px-2 py-0.5 text-[10px] font-semibold transition ${
-                  !playing && phase === 1 ? 'bg-white text-slate-900' : 'text-white/80 hover:text-white'
-                }`}
-              >
-                Puncak
-              </button>
-              <button
-                type="button"
-                onClick={() => setPlaying((prev) => !prev)}
-                className="flex h-5 w-5 items-center justify-center rounded-full bg-white/20 text-white hover:bg-white/30"
-                aria-label={playing ? 'Jeda animasi' : 'Putar animasi'}
-              >
-                {playing ? <Pause className="h-2.5 w-2.5" /> : <Play className="h-2.5 w-2.5 ml-0.5" />}
-              </button>
-            </div>
-          </div>
-        )}
       </div>
+      {!compact && (
+        <div className="mt-2 flex w-full items-center justify-between gap-2">
+          <span className="min-w-0 text-sub text-[var(--text-secondary)]">
+            {phase === 0 ? `1. ${spec.labelStart}` : `2. ${spec.labelPeak}`}
+          </span>
+          <div className="flex shrink-0 items-center">
+            <button
+              type="button"
+              onClick={() => {
+                setPlaying(false);
+                setPhase(0);
+              }}
+              className={`min-h-11 rounded-full px-3 text-sub font-semibold transition ${
+                !playing && phase === 0 ? 'bg-[var(--accent-soft)] text-[var(--accent)]' : 'text-[var(--text-secondary)]'
+              }`}
+            >
+              Awal
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setPlaying(false);
+                setPhase(1);
+              }}
+              className={`min-h-11 rounded-full px-3 text-sub font-semibold transition ${
+                !playing && phase === 1 ? 'bg-[var(--accent-soft)] text-[var(--accent)]' : 'text-[var(--text-secondary)]'
+              }`}
+            >
+              Puncak
+            </button>
+            <button
+              type="button"
+              onClick={() => setPlaying((prev) => !prev)}
+              className="flex h-11 w-11 items-center justify-center rounded-full text-[var(--text-primary)]"
+              aria-label={playing ? 'Jeda animasi' : 'Putar animasi'}
+            >
+              {playing ? <Pause size={20} /> : <Play size={20} />}
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

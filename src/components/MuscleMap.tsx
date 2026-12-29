@@ -38,7 +38,7 @@ export function MuscleMap({
   return (
     <div className={`flex flex-col items-center ${className}`}>
       <svg
-        viewBox="0 0 220 210"
+        viewBox="0 0 220 194"
         className={compact ? 'w-full h-auto max-w-[160px]' : 'w-full h-auto max-w-[260px]'}
         role="img"
         aria-label={`Peta otot: utama ${MUSCLE_LABELS[primary]}`}
@@ -122,9 +122,6 @@ export function MuscleMap({
           <ellipse cx="38" cy="158" rx="3.2" ry="10" fill={getFill('calves')} opacity={primary === 'calves' ? 0.6 : 0.45} />
           <ellipse cx="62" cy="158" rx="3.2" ry="10" fill={getFill('calves')} opacity={primary === 'calves' ? 0.6 : 0.45} />
 
-          <text x="50" y="198" textAnchor="middle" fontSize="9" fontWeight="600" fill="var(--text-muted)">
-            DEPAN
-          </text>
         </g>
 
         {/* BACK VIEW (center x = 162) */}
@@ -202,20 +199,21 @@ export function MuscleMap({
             fill={getFill('calves')} filter={getFilter('calves')}
           />
 
-          <text x="50" y="198" textAnchor="middle" fontSize="9" fontWeight="600" fill="var(--text-muted)">
-            BELAKANG
-          </text>
         </g>
       </svg>
+      <div className={`grid w-full grid-cols-2 text-center text-caption text-[var(--text-secondary)] ${compact ? 'max-w-[160px]' : 'max-w-[260px]'}`}>
+        <span>Depan</span>
+        <span>Belakang</span>
+      </div>
 
       {!compact && (
-        <div className="mt-2 flex flex-wrap items-center justify-center gap-2 text-[11px]">
-          <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-medium bg-black/5 dark:bg-white/10">
+        <div className="mt-2 flex flex-wrap items-center justify-center gap-2 text-sub">
+          <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 bg-[var(--surface-subtle)]">
             <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: accent }} />
             Utama: {MUSCLE_LABELS[primary]}
           </span>
           {secondary.length > 0 && (
-            <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-medium bg-black/5 dark:bg-white/10">
+            <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 bg-[var(--surface-subtle)]">
               <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: `${accent}77` }} />
               Sekunder: {secondary.map((m) => MUSCLE_LABELS[m]).join(', ')}
             </span>

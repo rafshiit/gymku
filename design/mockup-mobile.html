@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GymKu: mockup 3 layar mobile</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Instrument+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<main class="board">
+<figure><figcaption><p class="t-title">Hari ini giliran latihan apa?</p><p class="t-sub">Beranda, sebelum latihan</p></figcaption><div id="beranda"></div></figure>
+<figure><figcaption><p class="t-title">Set berikutnya angkat berapa?</p><p class="t-sub">Latihan, sesi berjalan</p></figcaption><div id="latihan"></div></figure>
+<figure><figcaption><p class="t-title">Squat-ku makin kuat?</p><p class="t-sub">Progres, setelah latihan</p></figcaption><div id="progres"></div></figure>
+</main>
+<script src="kit.js"></script>
+<script src="layar.js"></script>
+<script>
+for(const n of ['beranda','latihan','progres'])Layar[n](document.getElementById(n));
+</script>
+</body>
+</html>

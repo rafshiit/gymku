@@ -1,14 +1,15 @@
 import type { Metadata, Viewport } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Bricolage_Grotesque, Instrument_Sans } from 'next/font/google';
 import './globals.css';
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
+const judul = Bricolage_Grotesque({
+  variable: '--font-bricolage',
   subsets: ['latin'],
+  axes: ['opsz'],
 });
 
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
+const teks = Instrument_Sans({
+  variable: '--font-teks',
   subsets: ['latin'],
 });
 
@@ -37,8 +38,8 @@ export const viewport: Viewport = {
   maximumScale: 1,
   viewportFit: 'cover',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#eef2f8' },
-    { media: '(prefers-color-scheme: dark)', color: '#070b14' },
+    { media: '(prefers-color-scheme: light)', color: '#69b4fb' },
+    { media: '(prefers-color-scheme: dark)', color: '#124a7c' },
   ],
 };
 
@@ -49,7 +50,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="id" suppressHydrationWarning>
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+      <body className={`${judul.variable} ${teks.variable} antialiased`}>
         {children}
       </body>
     </html>

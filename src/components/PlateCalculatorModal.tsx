@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { Calculator, X } from 'lucide-react';
+import { Calculator, X } from '@phosphor-icons/react';
 import { useGym } from './GymContext';
 import { displayToKg, kgToDisplay } from '@/lib/utils';
 
@@ -97,7 +97,7 @@ function PlateCalculatorInner({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-0 backdrop-blur-sm sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-0 sm:items-center sm:p-4"
       onClick={onClose}
     >
       <div
@@ -110,14 +110,14 @@ function PlateCalculatorInner({
               <Calculator className="h-4.5 w-4.5" />
             </div>
             <div>
-              <h2 className="text-lg font-bold leading-tight">Kalkulator Plate Barbel</h2>
-              <p className="text-xs text-[var(--text-muted)]">Hitung beban per sisi barbel ({unit})</p>
+              <h2 className="font-judul text-title font-semibold leading-tight">Kalkulator Plate Barbel</h2>
+              <p className="text-sub text-[var(--text-muted)]">Hitung beban per sisi barbel ({unit})</p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-black/5 text-[var(--text-secondary)] hover:bg-black/10 dark:bg-white/10"
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-black/5 text-[var(--text-secondary)] hover:bg-black/10 dark:bg-white/10"
             aria-label="Tutup"
           >
             <X className="h-4 w-4" />
@@ -127,7 +127,7 @@ function PlateCalculatorInner({
         {/* Inputs */}
         <div className="grid grid-cols-2 gap-3">
           <label className="block">
-            <span className="mb-1 block text-xs font-medium text-[var(--text-secondary)]">
+            <span className="mb-1 block text-sub text-[var(--text-secondary)]">
               Target Total ({unit})
             </span>
             <input
@@ -136,11 +136,11 @@ function PlateCalculatorInner({
               step="2.5"
               value={targetInput}
               onChange={(e) => setTargetInput(e.target.value)}
-              className="glass-input w-full rounded-2xl px-3.5 py-2.5 font-mono text-lg font-bold"
+              className="glass-input w-full rounded-2xl px-3.5 py-2.5 tabular-nums font-judul text-title font-semibold"
             />
           </label>
           <label className="block">
-            <span className="mb-1 block text-xs font-medium text-[var(--text-secondary)]">
+            <span className="mb-1 block text-sub text-[var(--text-secondary)]">
               Berat Barbel ({unit})
             </span>
             <input
@@ -155,21 +155,21 @@ function PlateCalculatorInner({
                   onUpdateBarKg(unit === 'lbs' ? displayToKg(val, 'lbs') : val);
                 }
               }}
-              className="glass-input w-full rounded-2xl px-3.5 py-2.5 font-mono text-lg font-bold"
+              className="glass-input w-full rounded-2xl px-3.5 py-2.5 tabular-nums font-judul text-title font-semibold"
             />
           </label>
         </div>
 
         {/* Quick bar presets */}
-        <div className="mt-2.5 flex items-center gap-1.5">
+        <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
           {(unit === 'lbs' ? [45, 35, 25] : [20, 15, 10]).map((b) => (
             <button
               key={b}
               type="button"
               onClick={() => setBarInput(String(b))}
-              className={`rounded-full px-3 py-1 text-[11px] font-semibold transition ${
+              className={`min-h-11 rounded-full px-3 text-sub font-semibold transition ${
                 Number(barInput) === b
-                  ? 'bg-[var(--accent)] text-white'
+                  ? 'bg-[var(--btn)] text-white'
                   : 'bg-black/5 text-[var(--text-secondary)] dark:bg-white/10'
               }`}
             >
@@ -188,12 +188,12 @@ function PlateCalculatorInner({
             {/* Plates */}
             <div className="flex items-center gap-1 px-0.5">
               {flatPlates.length === 0 ? (
-                <span className="ml-3 text-xs text-[var(--text-muted)]">Bar kosong saja</span>
+                <span className="ml-3 text-sub text-[var(--text-muted)]">Bar kosong saja</span>
               ) : (
                 flatPlates.slice(0, 10).map((p, i) => (
                   <div
                     key={i}
-                    className="flex w-5 items-center justify-center rounded-[5px] border border-black/15 shadow-sm"
+                    className="flex w-5 items-center justify-center rounded-[5px] border border-black/15"
                     style={{
                       height: `${p.height}px`,
                       backgroundColor: p.color,
@@ -201,12 +201,12 @@ function PlateCalculatorInner({
                     title={`${p.weight} ${unit}`}
                   >
                     <span
-                      className="text-[8px] font-black -rotate-90 whitespace-nowrap"
+                      className="text-caption font-semibold -rotate-90 whitespace-nowrap"
                       style={{
                         color: p.color === '#e2e8f0' || p.color === '#eab308' ? '#0f172a' : '#fff',
                       }}
                     >
-                      {p.weight}
+                      {p.weight.toLocaleString('id-ID')}
                     </span>
                   </div>
                 ))
@@ -219,31 +219,31 @@ function PlateCalculatorInner({
 
         {/* Breakdown list */}
         <div className="mt-4 space-y-1.5">
-          <div className="flex items-center justify-between text-xs font-semibold text-[var(--text-secondary)]">
+          <div className="flex items-center justify-between text-sub font-semibold text-[var(--text-secondary)]">
             <span>Per sisi barbel:</span>
-            <span>Total tercapai: {result.totalAchieved} {unit}</span>
+            <span>Total tercapai: {result.totalAchieved.toLocaleString('id-ID')} {unit}</span>
           </div>
           {result.perSide.length > 0 ? (
             <div className="flex flex-wrap gap-1.5 pt-1">
               {result.perSide.map((p) => (
                 <span
                   key={p.weight}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-black/5 px-3 py-1 text-xs font-semibold dark:bg-white/10"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-black/5 px-3 py-1 text-sub font-semibold dark:bg-white/10"
                 >
                   <span
                     className="h-2.5 w-2.5 rounded-full border border-black/10"
                     style={{ backgroundColor: p.color }}
                   />
-                  {p.count} × {p.weight} {unit}
+                  {p.count} × {p.weight.toLocaleString('id-ID')} {unit}
                 </span>
               ))}
             </div>
           ) : (
-            <p className="text-xs text-[var(--text-muted)]">Masukkan target lebih besar dari berat barbel.</p>
+            <p className="text-sub text-[var(--text-muted)]">Masukkan target lebih besar dari berat barbel.</p>
           )}
           {result.remainder > 0 && (
-            <p className="pt-1 text-[11px] text-amber-600 dark:text-amber-400">
-              Sisa tidak tercapai: {result.remainder} {unit} per sisi (total selisih {result.remainder * 2} {unit}).
+            <p className="pt-1 text-sub text-amber-600 dark:text-amber-400">
+              Sisa tidak tercapai: {result.remainder.toLocaleString('id-ID')} {unit} per sisi (total selisih {(result.remainder * 2).toLocaleString('id-ID')} {unit}).
             </p>
           )}
         </div>

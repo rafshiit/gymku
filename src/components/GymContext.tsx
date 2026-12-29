@@ -158,7 +158,7 @@ export function GymProvider({ children }: { children: React.ReactNode }) {
       root.classList.toggle('dark', shouldDark);
       const themeMeta = document.querySelector('meta[name="theme-color"]');
       if (themeMeta) {
-        themeMeta.setAttribute('content', shouldDark ? '#070b14' : '#eef2f8');
+        themeMeta.setAttribute('content', shouldDark ? '#124a7c' : '#69b4fb');
       }
     };
 
@@ -178,7 +178,7 @@ export function GymProvider({ children }: { children: React.ReactNode }) {
 
   const pushToast = useCallback((toast: Omit<ToastMessage, 'id'>) => {
     const id = generateId('toast');
-    setToasts((prev) => [...prev.slice(-2), { ...toast, id }]);
+    setToasts([{ ...toast, id }]);
     window.setTimeout(() => {
       setToasts((prev) => prev.filter((t) => t.id !== id));
     }, 3600);
@@ -423,9 +423,8 @@ export function GymProvider({ children }: { children: React.ReactNode }) {
       });
       setLastFinishedSession(null);
       setActiveTab('workout');
-      pushToast({ title: 'Sesi latihan dimulai!', subtitle: 'Semangat latihan hari ini 🔥', tone: 'info' });
     },
-    [pushToast]
+    []
   );
 
   const discardActiveWorkout = useCallback(() => {
@@ -566,64 +565,58 @@ export function GymProvider({ children }: { children: React.ReactNode }) {
   );
 
   const finishActiveWorkout = useCallback((): WorkoutSession | null => {
-    let finished: WorkoutSession | null = null;
-    setData((prev) => {
-      if (!prev.activeDraft) return prev;
-      const draft = prev.activeDraft;
-      const finishedAt = new Date().toISOString();
-      const durationSeconds = Math.max(
-        60,
-        Math.floor((new Date(finishedAt).getTime() - new Date(draft.startedAt).getTime()) / 1000)
-      );
+    const draft = data.activeDraft;
+    if (!draft) return null;
+    const finishedAt = new Date().toISOString();
+    const durationSeconds = Math.max(
+      60,
+      Math.floor((new Date(finishedAt).getTime() - new Date(draft.startedAt).getTime()) / 1000)
+    );
 
-      let totalVolumeKg = 0;
-      let totalSets = 0;
-      let prCount = 0;
+    let totalVolumeKg = 0;
+    let totalSets = 0;
+    let prCount = 0;
 
-      const keptExercises: WorkoutExerciseLog[] = draft.exercises
-        .map((e) => {
-          const completedSets = e.sets.filter((s) => s.completed);
-          for (const s of completedSets) {
-            totalSets++;
-            if (s.type !== 'W') {
-              totalVolumeKg += Math.max(0, s.weightKg) * Math.max(0, s.reps);
-            }
-            if (s.isPR) prCount++;
+    const keptExercises: WorkoutExerciseLog[] = draft.exercises
+      .map((e) => {
+        const completedSets = e.sets.filter((s) => s.completed);
+        for (const s of completedSets) {
+          totalSets++;
+          if (s.type !== 'W') {
+            totalVolumeKg += Math.max(0, s.weightKg) * Math.max(0, s.reps);
           }
-          return { ...e, sets: completedSets };
-        })
-        .filter((e) => e.sets.length > 0);
+          if (s.isPR) prCount++;
+        }
+        return { ...e, sets: completedSets };
+      })
+      .filter((e) => e.sets.length > 0);
 
-      if (keptExercises.length === 0) return prev;
+    if (keptExercises.length === 0) return null;
 
-      finished = {
-        id: generateId('wk'),
-        name: draft.name.trim() || 'Latihan',
-        routineId: draft.routineId,
-        startedAt: draft.startedAt,
-        finishedAt,
-        durationSeconds,
-        notes: draft.notes,
-        exercises: keptExercises,
-        totalVolumeKg: Math.round(totalVolumeKg),
-        totalSets,
-        prCount,
-      };
+    const finished: WorkoutSession = {
+      id: generateId('wk'),
+      name: draft.name.trim() || 'Latihan',
+      routineId: draft.routineId,
+      startedAt: draft.startedAt,
+      finishedAt,
+      durationSeconds,
+      notes: draft.notes,
+      exercises: keptExercises,
+      totalVolumeKg: Math.round(totalVolumeKg),
+      totalSets,
+      prCount,
+    };
 
-      return {
-        ...prev,
-        activeDraft: null,
-        workouts: [finished, ...prev.workouts],
-      };
-    });
-
-    if (finished) {
-      skipRestTimer();
-      setLastFinishedSession(finished);
-      triggerHaptic([80, 40, 120]);
-    }
+    setData((prev) => ({
+      ...prev,
+      activeDraft: null,
+      workouts: [finished, ...prev.workouts],
+    }));
+    skipRestTimer();
+    setLastFinishedSession(finished);
+    triggerHaptic([80, 40, 120]);
     return finished;
-  }, [skipRestTimer]);
+  }, [data.activeDraft, skipRestTimer]);
 
   const clearLastFinishedSession = useCallback(() => setLastFinishedSession(null), []);
 
@@ -640,39 +633,34 @@ export function GymProvider({ children }: { children: React.ReactNode }) {
 
   const saveWorkoutAsRoutine = useCallback(
     (workoutId: string): Routine | null => {
-      let created: Routine | null = null;
+      const wk = data.workouts.find((w) => w.id === workoutId);
+      if (!wk) return null;
       const now = new Date().toISOString();
-      setData((prev) => {
-        const wk = prev.workouts.find((w) => w.id === workoutId);
-        if (!wk) return prev;
-        created = {
-          id: generateId('rt'),
-          name: `${wk.name} (Template)`,
-          description: `Dibuat dari riwayat latihan tanggal ${new Date(wk.finishedAt).toLocaleDateString('id-ID')}.`,
-          color: '#6366f1',
-          estimatedMinutes: Math.max(20, Math.round(wk.durationSeconds / 60)),
-          exercises: wk.exercises.map((e) => {
-            const firstNormal = e.sets.find((s) => s.type !== 'W') ?? e.sets[0];
-            return {
-              id: generateId('re'),
-              exerciseId: e.exerciseId,
-              targetSets: e.sets.length,
-              targetReps: String(firstNormal?.reps ?? 10),
-              defaultWeightKg: firstNormal?.weightKg ?? 0,
-              restSeconds: e.restSeconds,
-            };
-          }),
-          createdAt: now,
-          updatedAt: now,
-        };
-        return { ...prev, routines: [created, ...prev.routines] };
-      });
-      if (created) {
-        pushToast({ title: 'Disimpan sebagai jadwal!', subtitle: (created as Routine).name, tone: 'success' });
-      }
+      const created: Routine = {
+        id: generateId('rt'),
+        name: `${wk.name} (Template)`,
+        description: `Dibuat dari riwayat latihan tanggal ${new Date(wk.finishedAt).toLocaleDateString('id-ID')}.`,
+        color: '#6366f1',
+        estimatedMinutes: Math.max(20, Math.round(wk.durationSeconds / 60)),
+        exercises: wk.exercises.map((e) => {
+          const firstNormal = e.sets.find((s) => s.type !== 'W') ?? e.sets[0];
+          return {
+            id: generateId('re'),
+            exerciseId: e.exerciseId,
+            targetSets: e.sets.length,
+            targetReps: String(firstNormal?.reps ?? 10),
+            defaultWeightKg: firstNormal?.weightKg ?? 0,
+            restSeconds: e.restSeconds,
+          };
+        }),
+        createdAt: now,
+        updatedAt: now,
+      };
+      setData((prev) => ({ ...prev, routines: [created, ...prev.routines] }));
+      pushToast({ title: 'Disimpan sebagai jadwal!', subtitle: created.name, tone: 'success' });
       return created;
     },
-    [pushToast]
+    [data.workouts, pushToast]
   );
 
   const addBodyMetric = useCallback(

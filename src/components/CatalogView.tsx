@@ -1,19 +1,19 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { Award, Plus, Search, X } from 'lucide-react';
+import { MagnifyingGlass, Plus, X } from '@phosphor-icons/react';
 import { useGym } from './GymContext';
 import { Equipment, MovementPattern, MuscleGroup } from '@/lib/types';
 import {
   computeExerciseBests,
   EQUIPMENT_LABELS,
   formatWeight,
-  MUSCLE_COLORS,
   MUSCLE_LABELS,
 } from '@/lib/utils';
 import { PATTERN_OPTIONS } from '@/lib/exercises';
 import { ExerciseIllustration } from './ExerciseIllustration';
 import { MuscleMap } from './MuscleMap';
+import { Chips, Header, Hero, List, PrimaryButton, Row, Screen, Unit } from './kit';
 
 const MUSCLES: (MuscleGroup | 'all')[] = [
   'all',
@@ -63,126 +63,90 @@ export function CatalogView() {
     });
   }, [allExercises, query, muscle, equipment]);
 
+  const hasFilter = query.trim() !== '' || muscle !== 'all' || equipment !== 'all';
+
   return (
-    <div className="animate-float-in space-y-4">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Katalog Latihan</h1>
-          <p className="mt-0.5 text-sm text-[var(--text-secondary)]">
-            {allExercises.length} gerakan dengan ilustrasi & peta otot interaktif.
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={() => setShowCustomModal(true)}
-          className="flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-4 py-2.5 text-xs font-semibold text-white shadow-lg transition hover:brightness-110 active:scale-[0.98]"
-        >
-          <Plus className="h-4 w-4" /> Tambah Custom
-        </button>
-      </div>
-
-      {/* Search & Filters */}
-      <div className="glass-card rounded-[24px] p-3.5 space-y-3">
-        <div className="flex flex-col gap-2 sm:flex-row">
-          <div className="relative flex-1">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
-            <input
-              type="text"
-              placeholder="Cari latihan (mis. Bench Press, Squat, Dada)..."
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              className="glass-input w-full rounded-2xl py-2.5 pl-10 pr-4 text-sm"
+    <>
+      <Screen
+        sky="langit"
+        zone={
+          <>
+            <Header title="Katalog gerakan" sub="Ketuk gerakan untuk ilustrasi dan peta ototnya" />
+            <Hero
+              value={
+                <>
+                  {filtered.length} <Unit>gerakan</Unit>
+                </>
+              }
+              text={hasFilter ? `cocok, dari ${allExercises.length} gerakan di katalog.` : 'siap dipakai di jadwalmu.'}
             />
-          </div>
-          <select
-            value={equipment}
-            onChange={(e) => setEquipment(e.target.value as Equipment | 'all')}
-            className="glass-input rounded-2xl px-3.5 py-2.5 text-sm font-medium"
-          >
-            {EQUIPMENTS.map((eq) => (
-              <option key={eq} value={eq} className="bg-white text-slate-900 dark:bg-slate-900 dark:text-white">
-                {eq === 'all' ? 'Semua Alat' : EQUIPMENT_LABELS[eq]}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div className="flex gap-1.5 overflow-x-auto pb-0.5">
-          {MUSCLES.map((m) => (
-            <button
-              key={m}
-              type="button"
-              onClick={() => setMuscle(m)}
-              className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
-                muscle === m
-                  ? 'bg-[var(--accent)] text-white shadow-sm'
-                  : 'bg-black/5 text-[var(--text-secondary)] hover:bg-black/10 dark:bg-white/10'
-              }`}
-            >
-              {m === 'all' ? 'Semua Otot' : MUSCLE_LABELS[m]}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Exercise Cards Grid */}
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {filtered.map((ex) => {
-          const best = computeExerciseBests(data.workouts, ex.id);
-          const accent = MUSCLE_COLORS[ex.muscle];
-          return (
-            <button
-              key={ex.id}
-              type="button"
-              onClick={() => setInspectExercise(ex)}
-              className="glass-card group flex items-center gap-3.5 rounded-[24px] p-3 text-left transition hover:-translate-y-0.5 hover:shadow-xl active:scale-[0.99]"
-            >
-              <div className="h-20 w-20 shrink-0 transition group-hover:scale-105">
-                <ExerciseIllustration pattern={ex.pattern} muscle={ex.muscle} compact />
+            <div className="flex gap-2">
+              <div className="relative min-w-0 flex-1">
+                <MagnifyingGlass
+                  size={20}
+                  className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-secondary)]"
+                />
+                <input
+                  type="search"
+                  aria-label="Cari gerakan"
+                  placeholder="Cari gerakan"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  className="glass-input w-full rounded-2xl bg-[var(--surface-hero)] pl-11 pr-3 text-body"
+                />
               </div>
-              <div className="min-w-0 flex-1">
-                <div className="mb-1 flex flex-wrap items-center gap-1">
-                  <span
-                    className="rounded-full px-2 py-0.5 text-[10px] font-semibold text-white"
-                    style={{ backgroundColor: accent }}
-                  >
-                    {MUSCLE_LABELS[ex.muscle]}
+              <select
+                aria-label="Filter alat"
+                value={equipment}
+                onChange={(e) => setEquipment(e.target.value as Equipment | 'all')}
+                className="glass-input w-36 rounded-2xl bg-[var(--surface-hero)] px-3 text-body"
+              >
+                {EQUIPMENTS.map((eq) => (
+                  <option key={eq} value={eq} className="bg-white text-slate-900 dark:bg-slate-900 dark:text-white">
+                    {eq === 'all' ? 'Semua alat' : EQUIPMENT_LABELS[eq]}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <Chips
+              label="Filter otot"
+              items={MUSCLES.map((m) => ({ id: m, label: m === 'all' ? 'Semua otot' : MUSCLE_LABELS[m] }))}
+              value={muscle}
+              onChange={setMuscle}
+            />
+          </>
+        }
+        action={
+          <PrimaryButton icon={Plus} onClick={() => setShowCustomModal(true)}>
+            Tambah gerakan sendiri
+          </PrimaryButton>
+        }
+      >
+        <List title={muscle === 'all' ? 'Semua gerakan' : MUSCLE_LABELS[muscle]} sub="PR">
+          {filtered.map((ex) => {
+            const best = computeExerciseBests(data.workouts, ex.id);
+            return (
+              <Row
+                key={ex.id}
+                lead={
+                  <span className="h-14 w-14 shrink-0">
+                    <ExerciseIllustration pattern={ex.pattern} muscle={ex.muscle} compact />
                   </span>
-                  {ex.isCustom && (
-                    <span className="rounded-full bg-indigo-500/20 px-2 py-0.5 text-[10px] font-semibold text-indigo-500 dark:text-indigo-300">
-                      Custom
-                    </span>
-                  )}
-                </div>
-                <div className="truncate text-sm font-bold">{ex.name}</div>
-                <div className="mt-0.5 text-[11px] text-[var(--text-muted)]">
-                  {EQUIPMENT_LABELS[ex.equipment]} • {ex.difficulty}
-                </div>
-                {best.maxWeightKg > 0 && (
-                  <div className="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-amber-600 dark:text-amber-400">
-                    <Award className="h-3 w-3" /> PR {formatWeight(best.maxWeightKg, data.settings.unit)}
-                  </div>
-                )}
-              </div>
-            </button>
-          );
-        })}
-      </div>
-
-      {filtered.length === 0 && (
-        <div className="glass-card rounded-[26px] p-10 text-center">
-          <p className="text-sm font-medium text-[var(--text-secondary)]">
-            Latihan tidak ditemukan.
-          </p>
-          <button
-            type="button"
-            onClick={() => setShowCustomModal(true)}
-            className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-white"
-          >
-            <Plus className="h-3.5 w-3.5" /> Buat Latihan Custom
-          </button>
-        </div>
-      )}
+                }
+                label={ex.name}
+                below={`${MUSCLE_LABELS[ex.muscle]}, ${EQUIPMENT_LABELS[ex.equipment]}, ${ex.difficulty}${ex.isCustom ? ', buatanmu' : ''}`}
+                value={best.maxWeightKg > 0 ? formatWeight(best.maxWeightKg, data.settings.unit) : undefined}
+                onClick={() => setInspectExercise(ex)}
+              />
+            );
+          })}
+          {filtered.length === 0 && (
+            <p className="py-2 text-body text-[var(--text-secondary)]">
+              Tidak ada yang cocok. Ubah filter atau tambah gerakan sendiri.
+            </p>
+          )}
+        </List>
+      </Screen>
 
       {showCustomModal && (
         <CustomExerciseModal
@@ -193,7 +157,7 @@ export function CatalogView() {
           }}
         />
       )}
-    </div>
+    </>
   );
 }
 
@@ -238,7 +202,7 @@ function CustomExerciseModal({ onClose, onCreate }: CustomExerciseModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-0 backdrop-blur-sm sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-0 sm:items-center sm:p-4"
       onClick={onClose}
     >
       <form
@@ -247,11 +211,11 @@ function CustomExerciseModal({ onClose, onCreate }: CustomExerciseModalProps) {
         className="glass-strong safe-modal-sheet animate-float-in flex w-full max-w-lg flex-col rounded-t-[28px] p-5 sm:rounded-[28px]"
       >
         <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-lg font-bold">Tambah Latihan Custom</h2>
+          <h2 className="font-judul text-title font-semibold">Tambah Latihan Custom</h2>
           <button
             type="button"
             onClick={onClose}
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-black/5 dark:bg-white/10"
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--surface-subtle)]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -266,7 +230,7 @@ function CustomExerciseModal({ onClose, onCreate }: CustomExerciseModalProps) {
           </div>
 
           <label className="block">
-            <span className="mb-1 block text-xs font-medium text-[var(--text-secondary)]">
+            <span className="mb-1 block text-sub text-[var(--text-secondary)]">
               Nama Latihan *
             </span>
             <input
@@ -275,19 +239,19 @@ function CustomExerciseModal({ onClose, onCreate }: CustomExerciseModalProps) {
               placeholder="Mis. Bulgarian Split Squat"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="glass-input w-full rounded-2xl px-3.5 py-2.5 text-sm font-medium"
+              className="glass-input w-full rounded-2xl px-3.5 py-2.5 text-body "
             />
           </label>
 
           <div className="grid grid-cols-2 gap-2.5">
             <label className="block">
-              <span className="mb-1 block text-xs font-medium text-[var(--text-secondary)]">
+              <span className="mb-1 block text-sub text-[var(--text-secondary)]">
                 Otot Utama
               </span>
               <select
                 value={muscle}
                 onChange={(e) => setMuscle(e.target.value as MuscleGroup)}
-                className="glass-input w-full rounded-xl px-3 py-2 text-sm"
+                className="glass-input w-full rounded-xl px-3 py-2 text-body"
               >
                 {Object.entries(MUSCLE_LABELS).map(([k, v]) => (
                   <option key={k} value={k} className="bg-white text-slate-900 dark:bg-slate-900 dark:text-white">
@@ -297,13 +261,13 @@ function CustomExerciseModal({ onClose, onCreate }: CustomExerciseModalProps) {
               </select>
             </label>
             <label className="block">
-              <span className="mb-1 block text-xs font-medium text-[var(--text-secondary)]">
+              <span className="mb-1 block text-sub text-[var(--text-secondary)]">
                 Peralatan
               </span>
               <select
                 value={equipment}
                 onChange={(e) => setEquipment(e.target.value as Equipment)}
-                className="glass-input w-full rounded-xl px-3 py-2 text-sm"
+                className="glass-input w-full rounded-xl px-3 py-2 text-body"
               >
                 {Object.entries(EQUIPMENT_LABELS).map(([k, v]) => (
                   <option key={k} value={k} className="bg-white text-slate-900 dark:bg-slate-900 dark:text-white">
@@ -316,13 +280,13 @@ function CustomExerciseModal({ onClose, onCreate }: CustomExerciseModalProps) {
 
           <div className="grid grid-cols-2 gap-2.5">
             <label className="block">
-              <span className="mb-1 block text-xs font-medium text-[var(--text-secondary)]">
+              <span className="mb-1 block text-sub text-[var(--text-secondary)]">
                 Ilustrasi Gerakan
               </span>
               <select
                 value={pattern}
                 onChange={(e) => setPattern(e.target.value as MovementPattern)}
-                className="glass-input w-full rounded-xl px-3 py-2 text-sm"
+                className="glass-input w-full rounded-xl px-3 py-2 text-body"
               >
                 {PATTERN_OPTIONS.map((opt) => (
                   <option key={opt.value} value={opt.value} className="bg-white text-slate-900 dark:bg-slate-900 dark:text-white">
@@ -332,13 +296,13 @@ function CustomExerciseModal({ onClose, onCreate }: CustomExerciseModalProps) {
               </select>
             </label>
             <label className="block">
-              <span className="mb-1 block text-xs font-medium text-[var(--text-secondary)]">
+              <span className="mb-1 block text-sub text-[var(--text-secondary)]">
                 Tingkat
               </span>
               <select
                 value={difficulty}
                 onChange={(e) => setDifficulty(e.target.value as 'Pemula' | 'Menengah' | 'Lanjut')}
-                className="glass-input w-full rounded-xl px-3 py-2 text-sm"
+                className="glass-input w-full rounded-xl px-3 py-2 text-body"
               >
                 <option value="Pemula" className="bg-white text-slate-900 dark:bg-slate-900 dark:text-white">Pemula</option>
                 <option value="Menengah" className="bg-white text-slate-900 dark:bg-slate-900 dark:text-white">Menengah</option>
@@ -348,7 +312,7 @@ function CustomExerciseModal({ onClose, onCreate }: CustomExerciseModalProps) {
           </div>
 
           <label className="block">
-            <span className="mb-1 block text-xs font-medium text-[var(--text-secondary)]">
+            <span className="mb-1 block text-sub text-[var(--text-secondary)]">
               Instruksi / Catatan Form (opsional, 1 baris = 1 langkah)
             </span>
             <textarea
@@ -356,7 +320,7 @@ function CustomExerciseModal({ onClose, onCreate }: CustomExerciseModalProps) {
               placeholder="Contoh:&#10;Posisikan kaki belakang di atas bench&#10;Turunkan lutut perlahan..."
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="glass-input w-full rounded-2xl px-3.5 py-2 text-sm"
+              className="glass-input w-full rounded-2xl px-3.5 py-2 text-body"
             />
           </label>
         </div>
@@ -365,13 +329,13 @@ function CustomExerciseModal({ onClose, onCreate }: CustomExerciseModalProps) {
           <button
             type="button"
             onClick={onClose}
-            className="flex-1 rounded-2xl bg-black/5 py-2.5 text-sm font-semibold dark:bg-white/10"
+            className="flex-1 min-h-12 rounded-[18px] bg-[var(--surface-subtle)] text-body font-semibold"
           >
             Batal
           </button>
           <button
             type="submit"
-            className="flex-1 rounded-2xl bg-[var(--accent)] py-2.5 text-sm font-semibold text-white shadow-lg"
+            className="flex-1 min-h-12 rounded-[18px] bg-[var(--btn)] text-body font-semibold text-white"
           >
             Simpan Latihan
           </button>

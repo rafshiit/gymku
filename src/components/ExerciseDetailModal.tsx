@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Award, CheckCircle2, Info, Plus, Trash2, X } from 'lucide-react';
+import { Medal, CheckCircle, Info, Plus, Trash, X } from '@phosphor-icons/react';
 import { Exercise } from '@/lib/types';
 import {
   computeExerciseBests,
@@ -37,7 +37,7 @@ export function ExerciseDetailModal({ exercise, onClose }: ExerciseDetailModalPr
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-0 backdrop-blur-sm sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-0 sm:items-center sm:p-4"
       onClick={onClose}
     >
       <div
@@ -49,29 +49,29 @@ export function ExerciseDetailModal({ exercise, onClose }: ExerciseDetailModalPr
           <div>
             <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
               <span
-                className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold text-white"
+                className="rounded-full px-2.5 py-0.5 text-sub font-semibold text-white"
                 style={{ backgroundColor: accent }}
               >
                 {MUSCLE_LABELS[exercise.muscle]}
               </span>
-              <span className="rounded-full bg-black/5 px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-secondary)] dark:bg-white/10">
+              <span className="rounded-full bg-black/5 px-2.5 py-0.5 text-sub text-[var(--text-secondary)] dark:bg-white/10">
                 {EQUIPMENT_LABELS[exercise.equipment]}
               </span>
-              <span className="rounded-full bg-black/5 px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-secondary)] dark:bg-white/10">
+              <span className="rounded-full bg-black/5 px-2.5 py-0.5 text-sub text-[var(--text-secondary)] dark:bg-white/10">
                 {exercise.difficulty}
               </span>
               {exercise.isCustom && (
-                <span className="rounded-full bg-indigo-500/20 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-600 dark:text-indigo-300">
+                <span className="rounded-full bg-indigo-500/20 px-2.5 py-0.5 text-sub font-semibold text-indigo-600 dark:text-indigo-300">
                   Custom
                 </span>
               )}
             </div>
-            <h2 className="text-xl font-bold tracking-tight">{exercise.name}</h2>
+            <h2 className="font-judul text-headline font-semibold tracking-tight">{exercise.name}</h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-black/5 text-[var(--text-secondary)] hover:bg-black/10 dark:bg-white/10 dark:hover:bg-white/20"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-black/5 text-[var(--text-secondary)] hover:bg-black/10 dark:bg-white/10 dark:hover:bg-white/20"
             aria-label="Tutup"
           >
             <X className="h-4 w-4" />
@@ -79,13 +79,13 @@ export function ExerciseDetailModal({ exercise, onClose }: ExerciseDetailModalPr
         </div>
 
         {/* Toggle Illustration vs Muscle Map */}
-        <div className="mb-3 grid grid-cols-2 gap-1 rounded-full bg-black/5 p-1 dark:bg-white/10">
+        <div className="mb-3 grid grid-cols-2 gap-1 rounded-full bg-[var(--surface-subtle)] p-1">
           <button
             type="button"
             onClick={() => setView('illustration')}
-            className={`rounded-full py-1.5 text-xs font-semibold transition ${
+            className={`min-h-11 rounded-full text-sub font-semibold transition ${
               view === 'illustration'
-                ? 'bg-white text-slate-900 shadow-sm dark:bg-white/20 dark:text-white'
+                ? 'bg-white text-slate-900 dark:bg-white/20 dark:text-white'
                 : 'text-[var(--text-secondary)]'
             }`}
           >
@@ -94,9 +94,9 @@ export function ExerciseDetailModal({ exercise, onClose }: ExerciseDetailModalPr
           <button
             type="button"
             onClick={() => setView('muscle')}
-            className={`rounded-full py-1.5 text-xs font-semibold transition ${
+            className={`min-h-11 rounded-full text-sub font-semibold transition ${
               view === 'muscle'
-                ? 'bg-white text-slate-900 shadow-sm dark:bg-white/20 dark:text-white'
+                ? 'bg-white text-slate-900 dark:bg-white/20 dark:text-white'
                 : 'text-[var(--text-secondary)]'
             }`}
           >
@@ -115,26 +115,26 @@ export function ExerciseDetailModal({ exercise, onClose }: ExerciseDetailModalPr
         {/* Personal Record strip */}
         <div className="mt-4 grid grid-cols-3 gap-2">
           <div className="rounded-2xl bg-[var(--surface-subtle)] p-3 text-center">
-            <div className="flex items-center justify-center gap-1 text-[10px] font-semibold uppercase tracking-wide text-[var(--text-muted)]">
-              <Award className="h-3 w-3 text-amber-500" /> Beban Maks
+            <div className="flex items-center justify-center gap-1 text-sub font-semibold text-[var(--text-muted)]">
+              <Medal className="h-3 w-3 text-amber-500" /> Beban Maks
             </div>
-            <div className="mt-1 text-base font-bold">
+            <div className="mt-1 text-body font-semibold">
               {best.maxWeightKg > 0 ? formatWeight(best.maxWeightKg, data.settings.unit) : '—'}
             </div>
           </div>
           <div className="rounded-2xl bg-[var(--surface-subtle)] p-3 text-center">
-            <div className="text-[10px] font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+            <div className="text-sub font-semibold text-[var(--text-muted)]">
               Est. 1RM
             </div>
-            <div className="mt-1 text-base font-bold">
+            <div className="mt-1 text-body font-semibold">
               {best.maxE1RMKg > 0 ? formatWeight(best.maxE1RMKg, data.settings.unit) : '—'}
             </div>
           </div>
           <div className="rounded-2xl bg-[var(--surface-subtle)] p-3 text-center">
-            <div className="text-[10px] font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+            <div className="text-sub font-semibold text-[var(--text-muted)]">
               Terakhir
             </div>
-            <div className="mt-1 text-sm font-bold">
+            <div className="mt-1 text-body font-semibold">
               {best.lastDate ? formatDateShort(best.lastDate) : 'Belum'}
             </div>
           </div>
@@ -142,15 +142,15 @@ export function ExerciseDetailModal({ exercise, onClose }: ExerciseDetailModalPr
 
         {/* Instructions */}
         <div className="mt-5">
-          <h3 className="mb-2.5 text-sm font-semibold">Langkah Gerakan</h3>
+          <h3 className="mb-2.5 text-body font-semibold">Langkah Gerakan</h3>
           <ol className="space-y-2">
             {exercise.instructions.map((step, i) => (
               <li
                 key={i}
-                className="flex items-start gap-2.5 rounded-xl bg-[var(--surface-subtle)] p-2.5 text-sm text-[var(--text-secondary)]"
+                className="flex items-start gap-2.5 rounded-xl bg-[var(--surface-subtle)] p-2.5 text-body text-[var(--text-secondary)]"
               >
                 <span
-                  className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-white"
+                  className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-sub font-semibold text-white"
                   style={{ backgroundColor: accent }}
                 >
                   {i + 1}
@@ -162,7 +162,7 @@ export function ExerciseDetailModal({ exercise, onClose }: ExerciseDetailModalPr
         </div>
 
         {exercise.tips && (
-          <div className="mt-3 flex items-start gap-2.5 rounded-2xl border border-amber-500/25 bg-amber-500/10 p-3 text-xs text-amber-800 dark:text-amber-200">
+          <div className="mt-3 flex items-start gap-2.5 rounded-2xl border border-amber-500/25 bg-amber-500/10 p-3 text-sub text-amber-800 dark:text-amber-200">
             <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
             <span>
               <strong>Tips:</strong> {exercise.tips}
@@ -176,7 +176,7 @@ export function ExerciseDetailModal({ exercise, onClose }: ExerciseDetailModalPr
             <button
               type="button"
               onClick={handleAdd}
-              className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-[var(--accent)] px-4 py-3 text-sm font-semibold text-white shadow-lg transition hover:brightness-110 active:scale-[0.98]"
+              className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-[var(--btn)] px-4 py-3 text-body font-semibold text-white transition active:scale-[0.98]"
             >
               <Plus className="h-4 w-4" /> Tambah ke Sesi Aktif
             </button>
@@ -184,9 +184,9 @@ export function ExerciseDetailModal({ exercise, onClose }: ExerciseDetailModalPr
             <button
               type="button"
               onClick={onClose}
-              className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-[var(--accent)] px-4 py-3 text-sm font-semibold text-white shadow-lg transition hover:brightness-110"
+              className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-[var(--btn)] px-4 py-3 text-body font-semibold text-white transition"
             >
-              <CheckCircle2 className="h-4 w-4" /> Mengerti
+              <CheckCircle className="h-4 w-4" /> Mengerti
             </button>
           )}
           {exercise.isCustom && (
@@ -196,10 +196,10 @@ export function ExerciseDetailModal({ exercise, onClose }: ExerciseDetailModalPr
                 deleteCustomExercise(exercise.id);
                 onClose();
               }}
-              className="flex h-11 w-11 items-center justify-center rounded-2xl bg-rose-500/15 text-rose-500 transition hover:bg-rose-500/25"
+              className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--danger-soft)] text-[var(--danger)] transition hover:bg-rose-500/25"
               aria-label="Hapus latihan custom"
             >
-              <Trash2 className="h-4 w-4" />
+              <Trash className="h-4 w-4" />
             </button>
           )}
         </div>
